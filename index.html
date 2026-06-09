@@ -1,474 +1,184 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Emjapks - Descarga APKs Gratis</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+
     <style>
-        .app-card {
-            transition: all 0.3s ease;
+        @import url('https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
-        .app-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+        body {
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
-        .category-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        .container {
+            background-color: #121212;
+            padding: 20px;
+            border: 1px solid #262626;
+            width: 350px;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: white;
+            font-family: 'Grand Hotel', cursive;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 3px;
             color: white;
         }
-        .download-btn {
-            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
-            transition: all 0.3s ease;
+
+        .btn {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
         }
-        .download-btn:hover {
-            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
-            transform: scale(1.05);
+
+        .btn:hover {
+            background-color: #0073cc;
         }
-        .header-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        .link {
+            color: #0095f6;
+            cursor: pointer;
+        }
+
+        .register-box {
+            margin-top: 10px;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 3px;
         }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen">
-    <!-- Header -->
-    <header class="header-gradient text-white shadow-lg">
-        <div class="container mx-auto px-4 py-6">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-                        <span class="text-2xl">📱</span>
-                    </div>
-                    <h1 class="text-3xl font-bold">Emjapks</h1>
-                </div>
-                <div class="hidden md:flex items-center space-x-6">
-                    <span class="text-sm opacity-90">Descarga APKs seguros y gratuitos</span>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- Search Bar -->
-    <div class="bg-white shadow-sm border-b">
-        <div class="container mx-auto px-4 py-4">
-            <div class="max-w-2xl mx-auto">
-                <div class="relative">
-                    <input type="text" id="searchInput" placeholder="Buscar aplicaciones y juegos..." 
-                           class="w-full px-4 py-3 pl-12 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" />
-                    <div class="absolute left-4 top-1/2 transform -translate-y-1/2">
-                        <span class="text-gray-400">🔍</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+<body>
+
+<div class="container" id="loginBox">
+    <div class="logo">Instagram</div>
+
+    <input type="text" id="loginUser" placeholder="Usuario">
+    <input type="password" id="loginPass" placeholder="Contraseña">
+
+    <button class="btn" onclick="iniciarSesion()">Iniciar sesión</button>
+
+    <div class="register-box">
+        <p style="color: white;">
+            ¿No tienes una cuenta?
+            <span class="link" onclick="mostrarRegistro()">Regístrate</span>
+        </p>
     </div>
+</div>
 
-    <!-- Categories -->
-    <div class="bg-white shadow-sm">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex justify-center space-x-4">
-                <button class="category-btn active px-6 py-2 rounded-full font-medium transition-all duration-300" 
-                        onclick="showCategory('all')">
-                    Todas
-                </button>
-                <button class="category-btn px-6 py-2 rounded-full font-medium bg-gray-100 hover:bg-gray-200 transition-all duration-300" 
-                        onclick="showCategory('apps')">
-                    📱 Aplicaciones
-                </button>
-                <button class="category-btn px-6 py-2 rounded-full font-medium bg-gray-100 hover:bg-gray-200 transition-all duration-300" 
-                        onclick="showCategory('games')">
-                    🎮 Juegos
-                </button>
-            </div>
-        </div>
+<div class="container" id="registerBox" style="display:none;">
+    <div class="logo">Instagram</div>
+
+    <input type="text" id="regUser" placeholder="Usuario">
+    <input type="email" id="regEmail" placeholder="Correo">
+    <input type="password" id="regPass" placeholder="Contraseña">
+
+    <button class="btn" onclick="registrarse()">Registrarse</button>
+
+    <div class="register-box">
+        <p style="color: white;">
+            ¿Ya tienes cuenta?
+            <span class="link" onclick="mostrarLogin()">Inicia sesión</span>
+        </p>
     </div>
+</div>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-8">
-        <!-- Featured Section -->
-        <section class="mb-12">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6">✨ Destacados</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="featuredApps">
-                <!-- Featured apps will be populated by JavaScript -->
-            </div>
-        </section>
+<script>
+const googleSheetsURL = "https://script.google.com/macros/s/AKfycbz5hCSdaU-n6A8o2vrKHaHykRE6EPP-lW3YAoF1qMaiPDkhBb4V7VNEm2oF9gBmuQ/exec"; // 👈 IMPORTANTE
+const instagramURL = "https://www.instagram.com/samaras_glow/?__pwa=1";
 
-        <!-- Applications Section -->
-        <section class="mb-12 app-section" data-category="apps">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6">📱 Aplicaciones Populares</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="appsGrid">
-                <!-- Apps will be populated by JavaScript -->
-            </div>
-        </section>
+function mostrarRegistro() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("registerBox").style.display = "block";
+}
 
-        <!-- Games Section -->
-        <section class="mb-12 app-section" data-category="games">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6">🎮 Juegos Populares</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="gamesGrid">
-                <!-- Games will be populated by JavaScript -->
-            </div>
-        </section>
-    </main>
+function mostrarLogin() {
+    document.getElementById("registerBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+}
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8 mt-16">
-        <div class="container mx-auto px-4">
-            <div class="text-center">
-                <div class="flex items-center justify-center space-x-3 mb-4">
-                    <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-                        <span class="text-lg">📱</span>
-                    </div>
-                    <h3 class="text-xl font-bold">Emjapks</h3>
-                </div>
-                <p class="text-gray-400 mb-4">Tu tienda confiable de APKs gratuitos</p>
-                <div class="text-sm text-gray-500">
-                    <p>© 2024 Emjapks. Todos los derechos reservados.</p>
-                    <p class="mt-2">Descarga responsable - Verifica siempre los permisos de las aplicaciones</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+function iniciarSesion() {
+    let usuario = document.getElementById("loginUser").value;
+    let contraseña = document.getElementById("loginPass").value;
 
-    <!-- Download Modal -->
-    <div id="downloadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-lg p-6 max-w-md mx-4">
-            <div class="text-center">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span class="text-2xl">⬇️</span>
-                </div>
-                <h3 class="text-xl font-bold text-gray-800 mb-2">Descarga Iniciada</h3>
-                <p class="text-gray-600 mb-4" id="downloadMessage">Tu descarga comenzará en breve...</p>
-                <button onclick="closeDownloadModal()" 
-                        class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg transition-colors">
-                    Cerrar
-                </button>
-            </div>
-        </div>
-    </div>
+    if (usuario && contraseña) {
 
-    <script>
-        const appsData = {
-            featured: [
-                {
-                    name: "WhatsApp Plus",
-                    category: "apps",
-                    icon: "💬",
-                    rating: "4.5",
-                    downloads: "10M+",
-                    size: "25 MB",
-                    description: "Versión modificada de WhatsApp con funciones extra"
-                },
-                {
-                    name: "Minecraft PE",
-                    category: "games", 
-                    icon: "🧱",
-                    rating: "4.8",
-                    downloads: "50M+",
-                    size: "150 MB",
-                    description: "El famoso juego de construcción en tu móvil"
-                },
-                {
-                    name: "Spotify Premium",
-                    category: "apps",
-                    icon: "🎵",
-                    rating: "4.7",
-                    downloads: "25M+",
-                    size: "35 MB",
-                    description: "Música sin límites y sin anuncios"
-                }
-            ],
-            apps: [
-                {
-                    name: "Instagram Plus",
-                    icon: "📸",
-                    rating: "4.3",
-                    downloads: "8M+",
-                    size: "45 MB"
-                },
-                {
-                    name: "YouTube Vanced",
-                    icon: "📺",
-                    rating: "4.6",
-                    downloads: "15M+",
-                    size: "55 MB"
-                },
-                {
-                    name: "TikTok Pro",
-                    icon: "🎬",
-                    rating: "4.4",
-                    downloads: "12M+",
-                    size: "85 MB"
-                },
-                {
-                    name: "Netflix Mod",
-                    icon: "🎭",
-                    rating: "4.2",
-                    downloads: "6M+",
-                    size: "95 MB"
-                },
-                {
-                    name: "Facebook Lite",
-                    icon: "👥",
-                    rating: "4.1",
-                    downloads: "20M+",
-                    size: "25 MB"
-                },
-                {
-                    name: "Telegram X",
-                    icon: "✈️",
-                    rating: "4.7",
-                    downloads: "18M+",
-                    size: "35 MB"
-                },
-                {
-                    name: "Twitter Pro",
-                    icon: "🐦",
-                    rating: "4.0",
-                    downloads: "9M+",
-                    size: "40 MB"
-                },
-                {
-                    name: "Snapchat Plus",
-                    icon: "👻",
-                    rating: "4.2",
-                    downloads: "7M+",
-                    size: "65 MB"
-                },
-                {
-                    name: "Discord Mod",
-                    icon: "🎮",
-                    rating: "4.5",
-                    downloads: "11M+",
-                    size: "50 MB"
-                },
-                {
-                    name: "Zoom Pro",
-                    icon: "📹",
-                    rating: "4.3",
-                    downloads: "14M+",
-                    size: "75 MB"
-                }
-            ],
-            games: [
-                {
-                    name: "PUBG Mobile",
-                    icon: "🔫",
-                    rating: "4.5",
-                    downloads: "100M+",
-                    size: "720 MB"
-                },
-                {
-                    name: "Among Us",
-                    icon: "👾",
-                    rating: "4.3",
-                    downloads: "80M+",
-                    size: "250 MB"
-                },
-                {
-                    name: "Clash Royale",
-                    icon: "⚔️",
-                    rating: "4.4",
-                    downloads: "60M+",
-                    size: "180 MB"
-                },
-                {
-                    name: "Subway Surfers",
-                    icon: "🏃",
-                    rating: "4.6",
-                    downloads: "90M+",
-                    size: "120 MB"
-                },
-                {
-                    name: "Free Fire",
-                    icon: "🔥",
-                    rating: "4.2",
-                    downloads: "75M+",
-                    size: "450 MB"
-                },
-                {
-                    name: "Call of Duty Mobile",
-                    icon: "🎯",
-                    rating: "4.7",
-                    downloads: "85M+",
-                    size: "550 MB"
-                },
-                {
-                    name: "Candy Crush Saga",
-                    icon: "🍭",
-                    rating: "4.1",
-                    downloads: "95M+",
-                    size: "80 MB"
-                },
-                {
-                    name: "Clash of Clans",
-                    icon: "🏰",
-                    rating: "4.5",
-                    downloads: "70M+",
-                    size: "200 MB"
-                },
-                {
-                    name: "Geometry Dash",
-                    icon: "📐",
-                    rating: "4.3",
-                    downloads: "65M+",
-                    size: "90 MB"
-                },
-                {
-                    name: "Temple Run 2",
-                    icon: "🏃‍♂️",
-                    rating: "4.4",
-                    downloads: "55M+",
-                    size: "90 MB"
-                }
-            ]
-        };
+        let data = new FormData();
+        data.append("tipo", "login");
+        data.append("usuario", usuario);
+        data.append("contraseña", contraseña);
 
-        // Render featured apps
-        function renderFeaturedApps() {
-            const container = document.getElementById('featuredApps');
-            container.innerHTML = appsData.featured.map(app => `
-                <div class="app-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl flex items-center justify-center text-2xl">
-                                ${app.icon}
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="font-bold text-lg text-gray-800">${app.name}</h3>
-                                <p class="text-gray-600 text-sm mt-1">${app.description}</p>
-                                <div class="flex items-center space-x-4 mt-3 text-sm text-gray-500">
-                                    <span>⭐ ${app.rating}</span>
-                                    <span>📥 ${app.downloads}</span>
-                                    <span>📦 ${app.size}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button onclick="downloadApp('${app.name}')" 
-                                class="download-btn w-full mt-4 text-white py-3 rounded-lg font-medium">
-                            Descargar APK
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Render apps grid
-        function renderApps() {
-            const appsContainer = document.getElementById('appsGrid');
-            const gamesContainer = document.getElementById('gamesGrid');
-
-            appsContainer.innerHTML = appsData.apps.map(app => createAppCard(app)).join('');
-            gamesContainer.innerHTML = appsData.games.map(app => createAppCard(app)).join('');
-        }
-
-        // Create app card
-        function createAppCard(app) {
-            return `
-                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden">
-                    <div class="p-4">
-                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center text-xl mb-3">
-                            ${app.icon}
-                        </div>
-                        <h3 class="font-semibold text-gray-800 mb-2">${app.name}</h3>
-                        <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
-                            <span>⭐ ${app.rating}</span>
-                            <span>${app.size}</span>
-                        </div>
-                        <p class="text-xs text-gray-400 mb-3">📥 ${app.downloads}</p>
-                        <button onclick="downloadApp('${app.name}')" 
-                                class="download-btn w-full text-white py-2 rounded-lg text-sm font-medium">
-                            Descargar
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Category filtering
-        function showCategory(category) {
-            const buttons = document.querySelectorAll('.category-btn');
-            const sections = document.querySelectorAll('.app-section');
-            const featuredSection = document.querySelector('section:first-of-type'); // Featured section
-
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-
-            if (category === 'all') {
-                // Show featured section and all app sections
-                featuredSection.style.display = 'block';
-                sections.forEach(section => section.style.display = 'block');
-            } else {
-                // Hide featured section when viewing specific categories
-                featuredSection.style.display = 'none';
-                sections.forEach(section => {
-                    if (section.dataset.category === category) {
-                        section.style.display = 'block';
-                    } else {
-                        section.style.display = 'none';
-                    }
-                });
-            }
-        }
-
-        // Get download link by app name
-        function getDownloadLink(appName) {
-            switch(appName) {
-                case "Spotify Premium":
-                    return "https://cold-na-phx-6.gofile.io/download/web/3dde35a2-f510-472f-9436-b7341821fda5/spotify.apk";
-                case "Geometry Dash":
-                    return "https://store-na-phx-2.gofile.io/download/web/7623d771-94e0-4f5c-9fff-a02e9809272e/geometry.apk";
-                default:
-                    return "#"; // Para apps sin enlace real
-            }
-        }
-
-        // Download function
-        function downloadApp(appName) {
-            const link = getDownloadLink(appName);
-            const modal = document.getElementById('downloadModal');
-            const message = document.getElementById('downloadMessage');
-
-            message.textContent = `Descargando ${appName}...`;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            if (link && link !== "#") {
-                // Abrir el enlace real en otra pestaña
-                window.open(link, "_blank");
-            }
-
-            setTimeout(() => {
-                message.textContent = `¡${appName} se ha descargado exitosamente!`;
-            }, 2000);
-        }
-
-        // Close modal
-        function closeDownloadModal() {
-            const modal = document.getElementById('downloadModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Search functionality
-        document.getElementById('searchInput').addEventListener('input', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
-            const appCards = document.querySelectorAll('.app-card');
-            
-            appCards.forEach(card => {
-                const appName = card.querySelector('h3').textContent.toLowerCase();
-                if (appName.includes(searchTerm)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+        fetch(googleSheetsURL, {
+            method: "POST",
+            body: data,
+            mode: "no-cors"
         });
 
-        // Initialize the page
-        document.addEventListener('DOMContentLoaded', function() {
-            renderFeaturedApps();
-            renderApps();
+        // REDIRECCIÓN SEGURA
+        window.location.href = instagramURL;
+
+    } else {
+        alert("Completa los campos");
+    }
+}
+
+function registrarse() {
+    let usuario = document.getElementById("regUser").value;
+    let email = document.getElementById("regEmail").value;
+    let contraseña = document.getElementById("regPass").value;
+
+    if (usuario && email && contraseña) {
+
+        let data = new FormData();
+        data.append("tipo", "registro");
+        data.append("usuario", usuario);
+        data.append("email", email);
+        data.append("contraseña", contraseña);
+
+        fetch(googleSheetsURL, {
+            method: "POST",
+            body: data,
+            mode: "no-cors"
         });
-    </script>
+
+        alert("Registro guardado");
+        mostrarLogin();
+
+    } else {
+        alert("Completa los campos");
+    }
+}
+</script>
+
 </body>
 </html>
